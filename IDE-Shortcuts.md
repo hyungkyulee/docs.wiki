@@ -27,6 +27,8 @@
 - Copy line : Command + D
 
 - Rename : F2
+- close current window : command + F4
+- move to folder : F6
 
 ### Run/Build/Debug
 - Run Programm : F5
