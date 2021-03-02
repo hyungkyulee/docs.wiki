@@ -43,3 +43,38 @@ APIs built on the REST architecture, need to meet the follows:
  - Code-on-demand (optional): the ability to send executable code from the server to the client when requested, extending client functionality. 
 
  * Though the REST API has these criteria to conform to, it is still considered easier to use than a prescribed protocol like SOAP (Simple Object Access Protocol), which has specific requirements like XML messaging, and built-in security and transaction compliance that make it slower and heavier. In contrast, REST is a set of guidelines that can be implemented as needed, making REST APIs faster and more lightweight, with increased scalablity—perfect for Internet of Things (IoT) and mobile app development. 
+ 
+#### React Lifecycle
+
+#### Higher Order Function (HOF)
+a higher-order function is a function that :
+ - takes one or more functions as arguments (i.e. procedural parameters)
+ - returns a function as its result.
+
+```js
+function repeat(n, fn, interval) {
+    for (let i = 0; i < n; i = interval(i)) {
+        fn(i);
+    }
+}
+repeat(100, console.log, i => i === 0 ? ++i : i+i); // 0 1 2 4 8 16 32 64
+```
+
+```js
+function fillArray(n, fn) {
+    let array = [];
+    for (let i = 0; i < n; i++) {
+        array.push(fn(i));
+    }
+    return array;
+}
+const array = fillArray(7, (i) => `item${i}`);
+console.log(array); // [ 'item0', 'item1', 'item2', 'item3', 'item4', 'item5', 'item6' ]
+```
+
+* Lambda function is an example of HOF, and HOF can extend to HOC(Higher Order Components in React)
+
+#### Dependency Injection (DI)
+dependency injection is a technique in which an object receives other objects that it depends on. These other objects are called dependencies. In the typical "using" relationship the receiving object is called a client and the passed (that is, "injected") object is called a service. The code that passes the service to the client can be many kinds of things and is called the injector. Instead of the client specifying which service it will use, the injector tells the client what service to use. The "injection" refers to the passing of a dependency (a service) into the object (a client) that would use it.
+
+#### What'a the benefits of Modern Javascript
