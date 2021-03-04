@@ -78,3 +78,22 @@ console.log(array); // [ 'item0', 'item1', 'item2', 'item3', 'item4', 'item5', '
 dependency injection is a technique in which an object receives other objects that it depends on. These other objects are called dependencies. In the typical "using" relationship the receiving object is called a client and the passed (that is, "injected") object is called a service. The code that passes the service to the client can be many kinds of things and is called the injector. Instead of the client specifying which service it will use, the injector tells the client what service to use. The "injection" refers to the passing of a dependency (a service) into the object (a client) that would use it.
 
 #### What'a the benefits of Modern Javascript
+
+
+#### Generics
+A technique for defining a data type using a variable.
+Benefits :
+ - can write a generalised resuable code with any data-type
+ - can keep type-safe
+* But, should not using 'generic' without reason because it will cause a confusion of readibility.
+
+Usages :
+ - in a class signature ```c# public class Duck<T> ```
+ - in a method signature ```c# public T GetValue<T>(string sql, T defaultValue) ```
+ -> any types on calling 
+    ```c# 
+    var duck1 = new Duck<bool>(); 
+    var duck2 = new Duck<decimal>(); 
+    ``` 
+
+Generics can be constraint with Where keyword
