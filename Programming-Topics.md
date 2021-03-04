@@ -97,3 +97,25 @@ Usages :
     ``` 
 
 Generics can be constraint with Where keyword
+
+#### Generic List
+Array vs Generic List
+ - strongly typed vs strongly typed
+ - fixed length vs expandable
+ - no add or remove vs add, insert, remove
+ - multi-dimensional vs one-dimensional
+
+Syntax : List<T> 
+ - eg) List<string>, List<int>, ...
+
+Usages
+ - initialise ```c# var addressOptions = new List<string>(); ```
+ - populating 
+   ```c# 
+   addressOptions.Add("door"); 
+   addressOptions.Add("street"); 
+   addressOptions.Insert(1, "address2"); 
+   ```
+ - removing ```c# addressOptions.Remove("address2") ```
+ * remove will find and only remove the first item of items.
+ - 
