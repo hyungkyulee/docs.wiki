@@ -1,3 +1,6 @@
+```c#
+```
+
 
 #### Functional Programming
  - a programming paradigm
@@ -18,6 +21,37 @@
    - LINQ, Lambda, reaction function, etc
 
  - functional language : pascal, F#, LISP, etc
+
+#### Declarative vs Imperative
+With imperative programming, you tell the compiler what you want to happen, step by step.
+For example, let's start with this collection, and choose the odd numbers:
+```c#
+List<int> results = new List<int>();
+foreach(var num in collection)
+{
+    if (num % 2 != 0)
+          results.Add(num);
+}
+```
+
+With declarative programming, on the other hand, you write code that describes what you want, but not necessarily how to get it (declare your desired results, but not the step-by-step):
+```c#
+var results = collection.Where( num => num % 2 != 0);
+```
+
+Python example
+```python
+# Declarative
+small_nums = [x for x in range(20) if x < 5]
+
+# Imperative
+small_nums = []
+for i in range(20):
+    if i < 5:
+        small_nums.append(i)
+```
+
+
 
 #### Security
  - which security approach is working on API between client machine and cloud server.
