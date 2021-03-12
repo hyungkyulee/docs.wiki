@@ -5,6 +5,23 @@ Git was created by Linus Torvalds in 2005 for development of the Linux kernel, w
 ***
 
 ## Git
+
+### Initial Command
+…or create a new repository on the command line
+echo "# git" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M master
+git remote add origin git@github.com:hyungkyulee/git.git
+git push -u origin master
+***
+…or push an existing repository from the command line
+git remote add origin git@github.com:hyungkyulee/git.git
+git branch -M master
+git push -u origin master
+
+
 ### 1. Basic Git Commands
 
  - Status check 
