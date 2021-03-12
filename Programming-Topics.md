@@ -58,6 +58,27 @@
  - 
 
 
+### Design Patterns
+#### SOLID
+ - Single Responsibility
+ - Open/Close
+ - Liskof Substitution
+   - Objects of a superclass shall be replaceable with objects of its subclasses without breaking the application.
+   - Interface can play a role to support this principle because an implementation of a specification of interface can be replaced without breaking a business logic.
+   - e.g. Repository Interface to bind with the various database contexts.
+
+ - Interface Segregation
+ - Dependency Inversion
+
+#### Factory Pattern
+ - Factory 
+   - we create object without exposing the creation logic to the client and refer to newly created object using a common interface.
+   - In class-based programming, the factory method pattern is a creational pattern that uses factory methods to deal with the problem of creating objects without having to specify the exact class of the object that will be created.
+   - Two main benefits
+     1) have a builder class (or provider or wrapper) : if the class has many parameter, the factory class is useful to do the same instance creation repeatedly.
+     2) manage easily a variation of different business logics : e.g. class CaculatorFactory() -> class PriceCalc() : ICalc or class SpecialOfferCalc() : ICalc
+   - Factory class will return an interface of the related classes according to the business logic
+
 #### Functional Programming
  - a programming paradigm
  - functional code tends to more concise, more predictable, and easier to test (But, more dense and impenetrable to new commers)
