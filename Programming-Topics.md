@@ -26,6 +26,37 @@
 
 **C#** also has features, amongst others, to make programming with multiple threads/processors, parallelisation, asynchrony, unmanaged code in a managed environment and language interoperability easier. It is developed and maintained by Microsoft, who provides the official documentation.
 
+### OOP
+#### Relationship
+ - Collaboration : instance of non-related class can be used in another class to perform operation.
+   For example, a domain class instance(e.g. Customer data) can be initialised and handed over to a repository class method (e.g, save) to do an operation.
+ - Composition : it's called a 'has a' relation, and a class has a class property inside. (e.g. Customer class can have a Address class property)
+
+
+#### Class Technic
+ - List type property should initialised by constructor to avoid a null reference. 
+ - base constructor can be initialised with a defined constructor with default parameter of the defined constructor and 'this'.
+   e.g.
+   ```c#
+   public class Customer
+   {
+     public int CustomerId {get; private set;}
+     public List<Address> AddressList {get;set;}
+
+     public Customer(): this(0)
+     {
+     }
+     
+     public Customer(int cutstomerId)
+     {
+       CustomerId = customerId;
+       AddressList = new List<Address>();
+     }
+
+   }
+   ```
+ - 
+
 
 #### Functional Programming
  - a programming paradigm
