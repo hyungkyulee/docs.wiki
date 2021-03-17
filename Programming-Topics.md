@@ -128,6 +128,15 @@ for i in range(20):
         small_nums.append(i)
 ```
 
+### Scope
+#### Access Modifiers
+                           Inside Assembly       |         Outside Assembly
+                   with Inheritance | with Type  |  with Inheritance | with Type
+public                    O               O      |         O               O
+private                   X               X      |         X               X
+protected                 O               X      |         O               X
+internal                  O               O      |         X               X
+protected internal        O               O      |         O               X
 
 
 #### Security
