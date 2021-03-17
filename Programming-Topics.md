@@ -131,7 +131,7 @@ for i in range(20):
 ### Scope
 #### Access Modifiers
 (* ref: https://www.dotnetbull.com/2013/10/public-protected-private-internal-access-modifier-in-c.html)
-
+```text
                            Inside Assembly       |         Outside Assembly
                    with Inheritance | with Type  |  with Inheritance | with Type
 public                    O               O      |         O               O
@@ -139,7 +139,7 @@ private                   X               X      |         X               X
 protected                 O               X      |         O               X
 internal                  O               O      |         X               X
 protected internal        O               O      |         O               X
-
+```
 
 #### Security
  - which security approach is working on API between client machine and cloud server.
