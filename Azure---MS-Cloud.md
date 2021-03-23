@@ -12,3 +12,13 @@
   - a file share and access from multiple VMs, Tools and Utilities used by multiple developers in a group
   - a process or analysis later with the stored data
 
+#### Blob access tiers
+- organise data based on attributes 1) frequency of access (active level), and 2) planned retention period (lifetime)
+- Access tiers
+  - Hot access tier : frequently (e.g. images of a website)
+  - Cool access tier : infrequently and stored for at least 30days (e.g. invoices)
+  - Archive access tier : rarely accessed and stored for at least 180days (e.g. backups)
+- Hot/Cool access tier can be set at the blob level and at the account level.
+- Archive tier has low storage cost, but high access cost
+
+
