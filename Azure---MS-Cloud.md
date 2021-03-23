@@ -21,4 +21,6 @@
 - Hot/Cool access tier can be only set at the account level. (*Archive tier cannot set at the account level.)
 - Archive tier has low storage cost, but high access cost - best option with Azure Blob Storage
 
-
+### Networking Services
+#### Virtual Network Fundamentals
+- 
