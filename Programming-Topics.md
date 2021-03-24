@@ -31,7 +31,11 @@
  - Collaboration : instance of non-related class can be used in another class to perform operation.
    For example, a domain class instance(e.g. Customer data) can be initialised and handed over to a repository class method (e.g, save) to do an operation.
  - Composition : it's called a 'has a' relation, and a class has a class property inside. (e.g. Customer class can have a Address class property)
-
+ - 4 main pillars 
+   - Abstraction : a group of related properties, methods, and other members are treated as a single unit or object.
+   - Encapsulation : information hiding of the unnecessary details from type consumers
+   - Inheritance : the ability to create new classes based on an existing class.
+   - Polymorphism : have multiple classes that can be used interchangeably, even though each class implements the same properties or methods in different ways
 
 #### Class Technic
  - List type property should initialised by constructor to avoid a null reference. 
