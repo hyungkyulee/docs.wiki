@@ -6,8 +6,7 @@ Characteristics
 - refined to better support application scale systems
 - Microservices as a variation of SOA on an application scale (rather than an enterprise scale)
 
-### 
-Microservices Architectural Style
+### Microservices Architectural Style
 - Microservice is a process to perform a single independent task. (e.g. searching feature, recommending feature, rating, etc)
 - loose scaling, loose coupling
 - RESTful communication between microservices
