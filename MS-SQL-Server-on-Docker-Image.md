@@ -1,10 +1,11 @@
-MS SQL LocalDB is not available on .net core project with Rider on MacOS. 
+MS SQL LocalDB is not available as a default on .net core project with Rider on MacOS. 
 
-## install Docker Desktop on Mac
+## Setup environment
+### install Docker Desktop on Mac
 - download docker desktop from https://www.docker.com/products/docker-desktop
 - install and run docker on Mac (* check if it's meet the minimum memory requirement: 2GB, 4GB recommended)
 
-## pull the SQL Server 2019(or latest version)
+### pull the SQL Server 2019(or latest version)
 (* ref: https://docs.microsoft.com/en-us/sql/linux/quickstart-install-connect-docker?view=sql-server-ver15&pivots=cs1-bash)
 - download SQL Server 2019 Linux container image from MS Container Registry
 ```bash
@@ -68,4 +69,91 @@ CONTAINER ID   IMAGE                                        COMMAND             
 3766625e0b60   mcr.microsoft.com/mssql/server:2019-latest   "/opt/mssql/bin/perm…"   11 seconds ago   Up 10 seconds   0.0.0.0:1433->1433/tcp   sql1
 ```
 
+## Database Context
+### Create Data Source on Rider
+- active Database window : View -> Tool Windows -> Database
+- create Data Source : '+' button -> Data Source -> Microsoft SQL Server
+  - Name : DbContext Name
+  - Host : localhost
+  - Port : 1433
+  - Authentication: User & Password
+  - Password : [the one we set the above]
+- test : 'Test Connection' button
 
+### Create Database
+- set password on server principals : 'Database Tool window' -> server principals -> select username (e.g. sa) -> edit
+```bash
+-- auto-generated definition
+create login sa with password = '[your password]', default_database = master
+go
+```
+- right click on databases menu on 'Database Tool window' -> new -> Database
+- create database with a name and test on Data Source property window
+
+or
+by [dotnet ef cli]
+(* ref: https://www.jetbrains.com/dotnet/guide/tutorials/basics/entity-framework-core/)
+```bash
+> dotnet ef dbcontext scaffold [connection string] [data provider] [dbcontext name]
+dotnet ef migration add [migration name]
+dotnet ef database update
+```
+
+### Create Table
+- 'Database Tool window' -> databases -> dbo -> right click -> new -> table
+- create tablename and columns
+- excute
+```sql
+create table Vehicles
+(
+	VehicleId int,
+	CustomerId int,
+	Status varchar(20)
+)
+```
+
+### Code Snippet
+```c#
+namespace DashcamFootages
+{
+    class Program
+    {
+        // public void ConfigureServices(IServiceCollection services)
+        // {
+        //     services.AddDbContext<EfDashcamDbContext>(options =>
+        //         options.UseSqlServer(Configuration.GetConnectionString("BloggingDatabase")));
+        // }
+        
+        static void Main(string[] args)
+        {
+            using (var db = new EfDashcamDbContext())
+            {
+                var vehicleList = db.Vehicles;
+
+                foreach (var vehicle in vehicleList)
+                {
+                    Console.WriteLine(vehicle.Status);
+                }
+            }
+        }
+    }
+
+    public class EfDashcamDbContext : DbContext
+    {
+        public DbSet<Vehicle> Vehicles { get; set; }
+        
+        // ConnectionString to connect this context with local DB
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            optionsBuilder.UseSqlServer(@"Server=localhost,1433;User=sa;Password=hkPassw0rd;Database=Vehicles;");
+        }
+    }
+
+    public class Vehicle
+    {
+        public int VehicleId { get; set; }
+        public int CustomerId { get; set; }
+        public string Status { get; set; }
+    }
+}
+```
