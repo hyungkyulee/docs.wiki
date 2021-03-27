@@ -78,6 +78,7 @@ CONTAINER ID   IMAGE                                        COMMAND             
   - Port : 1433
   - Authentication: User & Password
   - Password : [the one we set the above]
+  - Database : [empty without any database initially]
 - test : 'Test Connection' button
 
 ### Create Database
@@ -88,7 +89,7 @@ create login sa with password = '[your password]', default_database = master
 go
 ```
 - right click on databases menu on 'Database Tool window' -> new -> Database
-- create database with a name and test on Data Source property window
+- create database with a name and test on Data Source property window by updating Database field
 
 or
 by [dotnet ef cli]
