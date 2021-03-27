@@ -245,3 +245,18 @@ Usages
  - removing ```c# addressOptions.Remove("address2") ```
  * remove will find and only remove the first item of items.
  - 
+
+## SQL
+### MSSQL Query
+#### Select
+SELECT * from [a DbSet object]
+
+#### Insert
+INSERT INTO [a DbSet object](param, param)
+VALUES(param, param)
+
+#### Update
+UPDATE [a DbSet object] SET param='xxx' WHERE param='yyy'
+
+#### DELETE
+DELETE FROM [a DbSet object] WHERE param='xxx'
