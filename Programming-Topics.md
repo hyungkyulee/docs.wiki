@@ -248,15 +248,49 @@ Usages
 
 ## SQL
 ### MSSQL Query
+e.g. SQL Table Name : Users
+
 #### Select
 SELECT * from [a DbSet object]
+```c#
+DbSet<Users> db = new UserDbContext();
+var users = db.Users.ToList();  
+var users = db.Users.AsEnumerable();  => IEnumerable<User> (* client side memory operation)
+var users = from user in db.Users     => IQueryable<User> (* server side memory operation)
+  where user.UserId > 2
+  select user;
+```
 
 #### Insert
 INSERT INTO [a DbSet object](param, param)
 VALUES(param, param)
+```c#
+DbSet<Users> db = new UserDbContext();
+db.Users.Add(new User {
+  UserId = 2;
+  UserName = "Tom";
+});
+db.SaveChanges(); // to commit
+```
 
 #### Update
 UPDATE [a DbSet object] SET param='xxx' WHERE param='yyy'
+```c#
+DbSet<Users> db = new UserDbContext();
+var user = new User {
+  UserId = 2;
+  UserName = "James";
+};
+db.Entity(user).State = EntityState.Modified;
+db.SaveChanges(); // to commit
+```
 
 #### DELETE
 DELETE FROM [a DbSet object] WHERE param='xxx'
+e.g. DELETE FROM User WHERE UserId = 2;
+```c#
+DbSet<Users> db = new UserDbContext();
+var user = new User { UserId = 2 };
+db.Users.Remove(user);
+db.SaveChanges();
+```
