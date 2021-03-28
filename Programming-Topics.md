@@ -260,6 +260,13 @@ var users = from user in db.Users     => IQueryable<User> (* server side memory 
   where user.UserId > 2
   select user;
 ```
+ * 2types of Linq : 1) Query syntax, 2) method syntax.
+
+```c#
+var user = db.Users.First(u => u.Name == "Tom");
+// Selectl
+```
+
 
 #### Insert
 INSERT INTO [a DbSet object](param, param)
