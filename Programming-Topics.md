@@ -301,3 +301,26 @@ var user = new User { UserId = 2 };
 db.Users.Remove(user);
 db.SaveChanges();
 ```
+
+## ReatJS
+### Component Lifecycle
+[Mount]
+constructor()
+static getDerivedStateFromProps()
+render()
+componentDidMount()
+
+[Updating]
+static getDerivedStateFromProps()
+shouldComponentUpdate()
+render()
+getSnapshotBeforeUpdate()
+componentDidUpdate()
+
+[Unmount]
+componentWillUnmount()
+
+[Error Handling]
+static getDerivedStateFromError()
+componentDidCatch()
+
