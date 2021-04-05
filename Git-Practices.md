@@ -23,6 +23,8 @@ Git was created by Linus Torvalds in 2005 for development of the Linux kernel, w
 
 * since 2020, master branch has been changed to main.
 
+
+
 [Issues]
 - case1) fatal: refusing to merge unrelated histories
   - solution> git pull origin master --allow-unrelated-histories
@@ -63,6 +65,12 @@ git checkout [other branch name] (or master)
 checkout to the remote branch
 ```
 git checkout --track origin/[branch name]
+```
+
+set to remote branch
+```
+git checkout --track origin/[branch name]
+git pull
 ```
 
 Update master and apply the new master to the working branches.
