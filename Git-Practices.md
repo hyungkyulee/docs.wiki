@@ -105,6 +105,8 @@ git merge master
  - remove committed files
    ```
    git rm --cached <file name>
+   git status (we can see the removed files)
+   rm -rf <file name>
    git add -A
    git commit -am "xxx"
    git push
