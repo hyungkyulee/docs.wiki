@@ -112,6 +112,12 @@ git merge master
    git push
    ```
 
+change git commit
+```
+git commit --amend -m "[new message]"
+git push
+```
+
 # Setup SSH kye for Git
 When you set up SSH, you create a key pair that contains a private key (saved to your local computer) and a public key (uploaded to Bitbucket). Bitbucket uses the key pair to authenticate anything the associated account can access. This two-way mechanism prevents man-in-the-middle attacks.
 
