@@ -23,3 +23,10 @@ Definition and characteristics of REST
 4) Layered system - REST restricts knowledge to a single layer of a next one (cannot directly link to beyond layers) -> to reduce complexity
 5) Cacheable - response message must explicitly say a cached or not info (e.g. ETAG, Cache-Expired, etc)
 6) Code-on-demand (optional) - server can extend client functionality
+
+### Level-3 API (aka. Richardson Maturity)
+Level 3 API can meet a minimum requirement of RESTful-ness.
+- Level 0 (The Swamp of POX) - HTTP Protocol, RPC-style implementation
+- Level 1 (Resources) - each resource mapping with a URI, simpler response
+- Level 2 (Verbs) - HTTP Method (GET, POST, PUT, PATCH, DELETE), correct status code according to a method
+- Level 3 (Hypermedia) - Hypermedia(HATEOAS) supported, discoverability -> response (resource + link to drive application state) : self-documentation
