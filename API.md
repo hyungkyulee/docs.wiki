@@ -13,3 +13,13 @@ Definition and characteristics of REST
  - use a standard to implement this style
  - protocol agnostic
 
+### 6 Constraints
+1) Uniform Interface - a single and technical interface only can be shared (e.g. uri, method, media type, etc)
+   - Manipulation of resources via representations - URIs have to construct with resource id to update/delete
+   - Self-descriptive Message - message must include enough info of how to handle the message (e.g. content-type: application/json, etc)
+   - Hypermedia/Hypertext as the Engine of Application State - driven by a spec of how to consume and use API -> allow a self-documents of API
+2) Client-Server - Separated client and server design (it can evolve independently)
+3) Statelessness - a request contains all the necessary info to serve
+4) Layered system - REST restricts knowledge to a single layer of a next one (cannot directly link to beyond layers) -> to reduce complexity
+5) Cacheable - response message must explicitly say a cached or not info (e.g. ETAG, Cache-Expired, etc)
+6) Code-on-demand (optional) - server can extend client functionality
