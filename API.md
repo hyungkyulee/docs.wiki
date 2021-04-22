@@ -20,7 +20,7 @@ Definition and characteristics of REST
  - use a standard to implement this style
  - protocol agnostic
 
-### 6 Constraints
+### 6 Constraints of RESTfulness
 1) Uniform Interface - a single and technical interface only can be shared (e.g. uri, method, media type, etc)
    - Manipulation of resources via representations - URIs have to construct with resource id to update/delete
    - Self-descriptive Message - message must include enough info of how to handle the message (e.g. content-type: application/json, etc)
@@ -44,3 +44,9 @@ Level 3 API can meet a minimum requirement of RESTful-ness.
   > remove redundancies between [host] and [resource], plurals could be recommended on [resource], order of the pair between [resource] and {resource-id} so that it's predictable  
   > for multiple resources : [host]/[resource1]/{resource1-id}/[resource2]/{resource2-id}...
   > exceptional case : sometimes, RPC-style calls don't easily map to pluralised resource names
+
+### Mothods
+#### GET
+- filter and searching : it would be efficient to use query string for this.
+  > searching is totally relying on API capacity
+- deferred execution : by building a dedicated Class of request or response and handing it over to parameter of repository, detach the dependency of repository from controller
