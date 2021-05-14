@@ -35,11 +35,11 @@ https://facebook.github.io/react-native/
 #### Method 3) To install Android Studio (recommended)
   * Install the Android Studio at https://developer.android.com/studio
   * Add the following lines to the end of ~/.bashrc or ~/.zshrc
-    
    ```
    export ANDROID_HOME=/Users/$USER/Library/Android/sdk
    export PATH=${PATH}:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools
    ```
+   > Android SDK Path can be referred at 'Ppen' android studio > 'Configure' > 'SDK Manager' > 'Android SDK Location'
 
 #### clean build
 1) Clear the native build folders
