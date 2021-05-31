@@ -568,6 +568,7 @@ def enableSeparateBuildPerCPUArchitecture = true
 def enableProguardInReleaseBuilds = true
 
 ```
+
 [Bundle Build] : more benefits as a single release to cover every devices apks.
 ### 3. Building a self signed APK for Google Play
 1) Open the project on Android Studio with the 'android' folder of the react-native app directory
@@ -581,6 +582,29 @@ def enableProguardInReleaseBuilds = true
 9) Next -> Release -> Next
 10) on Top Menu, Build -> Build Bundle(s)/APK(s) -> Build Bundle(s)
 11) you can see the bundle outcome in the location: project folder -> android/app/build/outputs/bundle/release/app-release.aab 
+
+> The keystore file has to be in the android/app folder.
+> check a 'signingConfig' in the android/app/build.gradle file.
+  ```gradle
+  buildTypes {
+    release {
+        // other settings
+        signingConfig signingConfigs.release
+    }
+  }
+
+  signingConfigs {
+    release {
+        //if (project.hasProperty('MYAPP_RELEASE_STORE_FILE')) {
+            storeFile file("xxx.keystore")
+            storePassword "****"
+            keyAlias "key0"
+            keyPassword "****"
+       // }
+    }
+  }
+  ```
+> if you're using a variable to set key related informations, please put them on android/gradle.properties
 
 [OR APK build]
 ### 3. Building a self signed APK for Google Play
