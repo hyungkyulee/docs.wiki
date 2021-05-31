@@ -633,6 +633,16 @@ def enableProguardInReleaseBuilds = true
 9) Click OK and click Next. Select both the V1 and the V2 signature version and click Finish
 10) A build will create an 'release' directory and both of apk files: `app-x86-release.apk` and `app-armeabi-v7a-release.apk` inside of the folder 'android/app/release'
 
+## Errors
+### Out of memory
+Out of memory: Java heap space. Configure Gradle memory settings using '-Xmx' JVM option (e.g. '-Xmx2048m'.) Please fix the project's Gradle settings.
+> add 'org.gradle.jvmargs=-Xmx2000m' into android/gradle.properties file
+
+### Keystore file not set 
+Keystore file not set for signing config release
+> please see the above to set buildType and signingConfig for keystore
+
+
 ## Release on Play Store
 ### 1. Setup 'Play Console'
 in order to test the app with a group or a Google Play user
