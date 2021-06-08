@@ -4,7 +4,9 @@ React Native is an open-source mobile application framework created by Facebook.
 https://facebook.github.io/react-native/ 
 
 ## Updates
-[2021-06-08] 0.64.2 updated ``` npx react-native upgrade ```
+[2021-06-08] 
+  - 0.64.2 updated ``` npx react-native upgrade ```
+  - build dependency error ``` npm i --legacy-peer-deps ```
 
 ## Dev Environmemt (Android)
 
