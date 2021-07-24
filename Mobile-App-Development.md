@@ -79,11 +79,7 @@ https://facebook.github.io/react-native/
    $ pod cache clean --all
    ```
 
-6) clean native build folders (as seen above)
-   ```
-   $ ./android/gradlew clean -p ./android/
-   $ rm -rf ios/build
-   ```
+6) 
 
 7) clean iOS simulator files, replace "appName" with your own
    ```
